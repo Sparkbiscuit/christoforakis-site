@@ -1,0 +1,13 @@
+{
+  "applinks": {
+    "details": [
+      {
+        "appIDs": ["8G2SF9YU87.com.christoforakis.starhop"],
+        "components": [
+          { "/": "/starhop/s", "comment": "A shared Starhop set or path; the set rides in the fragment and never reaches the server." },
+          { "/": "/starhop/s/*", "comment": "The same, with a trailing slash." }
+        ]
+      }
+    ]
+  }
+}
