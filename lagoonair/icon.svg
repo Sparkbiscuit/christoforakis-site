@@ -1,0 +1,50 @@
+<svg xmlns="http://www.w3.org/2000/svg" xmlns:xlink="http://www.w3.org/1999/xlink" viewBox="0 0 1024 1024" width="1024" height="1024">
+<!-- Lagoon Air's app icon (concept A, Atoll), the three layers of design/icon/*.svg in the game's repo flattened into one, on the iOS corner radius. -->
+<defs>
+<clipPath id="r"><rect width="1024" height="1024" rx="229"/></clipPath>
+<radialGradient id="aOcean" gradientUnits="userSpaceOnUse" cx="512" cy="470" r="760"><stop offset="0" stop-color="#1F6F9A"/><stop offset="0.55" stop-color="#0E3B66"/><stop offset="1" stop-color="#0A2448"/></radialGradient>
+<radialGradient id="aSun" gradientUnits="userSpaceOnUse" cx="120" cy="96" r="640"><stop offset="0" stop-color="#FFD9A0" stop-opacity="0.78"/><stop offset="0.35" stop-color="#FFB27A" stop-opacity="0.32"/><stop offset="1" stop-color="#FFB27A" stop-opacity="0"/></radialGradient>
+<radialGradient id="aLag" gradientUnits="userSpaceOnUse" cx="540" cy="470" r="320"><stop offset="0" stop-color="#8AEDE2"/><stop offset="0.65" stop-color="#3CC9BE"/><stop offset="1" stop-color="#1F9EA3"/></radialGradient>
+<radialGradient id="aLagSun" gradientUnits="userSpaceOnUse" cx="330" cy="330" r="330"><stop offset="0" stop-color="#FFE2B0" stop-opacity="0.3"/><stop offset="1" stop-color="#FFE2B0" stop-opacity="0"/></radialGradient>
+<clipPath id="edge"><path clip-rule="evenodd" d="M-1000,-1000 H3000 V3000 H-1000 Z M212,512 a300,300 0 1 0 600,0 a300,300 0 1 0 -600,0 Z"/></clipPath>
+<path id="pl" d="M0,-50 C3.2,-50 4.6,-46 4.6,-40 L4.6,-9 L46,11 L46,16.5 L4.6,7.5 L4.6,31 L17,40.5 L17,45 L4.6,41.5 L2.6,48 L-2.6,48 L-4.6,41.5 L-17,45 L-17,40.5 L-4.6,31 L-4.6,7.5 L-46,16.5 L-46,11 L-4.6,-9 L-4.6,-40 C-4.6,-46 -3.2,-50 0,-50 Z M14,-6 a3.2,3.2 0 0 1 6.4,0 L20.4,6 a3.2,3.2 0 0 1 -6.4,0 Z M-20.4,-6 a3.2,3.2 0 0 1 6.4,0 L-14,6 a3.2,3.2 0 0 1 -6.4,0 Z"/>
+<path id="sl" d="M-18.31,31.18 L-59.33,70.78 A2.6,2.6 0 0 1 -63.00,67.10 L-23.41,26.09 A3.6,3.6 0 0 1 -18.31,31.18 Z M-26.09,23.41 L-67.10,63.00 A2.6,2.6 0 0 1 -70.78,59.33 L-31.18,18.31 A3.6,3.6 0 0 1 -26.09,23.41 Z"/>
+<mask id="cut" maskUnits="userSpaceOnUse" x="0" y="0" width="1024" height="1024"><rect width="1024" height="1024" fill="white"/><g clip-path="url(#edge)"><use xlink:href="#sl" transform="translate(568,462) scale(3.4783) translate(-22,22)" fill="black" stroke="black" stroke-width="9" stroke-linejoin="round"/></g></mask>
+<filter id="soft" x="-30%" y="-30%" width="160%" height="160%"><feGaussianBlur stdDeviation="2"/></filter>
+<filter id="softL" x="-30%" y="-30%" width="160%" height="160%"><feGaussianBlur stdDeviation="2.3"/></filter>
+</defs>
+<g clip-path="url(#r)">
+<rect width="1024" height="1024" fill="url(#aOcean)"/>
+<rect width="1024" height="1024" fill="url(#aSun)"/>
+<g fill="#FFE9BE"><ellipse cx="176" cy="214" rx="22" ry="3" transform="rotate(-38 176 214)" opacity="0.9"/><ellipse cx="228" cy="160" rx="16" ry="2.4" transform="rotate(-38 228 160)" opacity="0.8"/><ellipse cx="126" cy="266" rx="14" ry="2.2" transform="rotate(-38 126 266)" opacity="0.7"/><ellipse cx="262" cy="232" rx="10" ry="1.8" transform="rotate(-38 262 232)" opacity="0.6"/><ellipse cx="150" cy="150" rx="12" ry="2" transform="rotate(-38 150 150)" opacity="0.75"/></g>
+<g mask="url(#cut)">
+<circle cx="512" cy="512" r="334" fill="none" stroke="#FFFFFF" stroke-width="16" opacity="0.16"/>
+<circle cx="512" cy="512" r="318" fill="url(#aLag)"/>
+<circle cx="512" cy="512" r="318" fill="url(#aLagSun)"/>
+<circle cx="512" cy="512" r="318" fill="none" stroke="#EFFFFB" stroke-width="9" opacity="0.35"/>
+<circle cx="512" cy="512" r="318" fill="none" stroke="#F4FFFC" stroke-width="6" stroke-dasharray="30 16" opacity="0.9"/>
+<g fill="none" stroke-linecap="round">
+<path d="M618,221 A310,310 0 0 1 803,406" stroke="#F4DCAA" stroke-width="34"/>
+<path d="M817,566 A310,310 0 0 1 731,731" stroke="#F4DCAA" stroke-width="30"/>
+<path d="M458,817 A310,310 0 0 1 244,667" stroke="#F4DCAA" stroke-width="30"/>
+<path d="M207,458 A310,310 0 0 1 334,258" stroke="#F4DCAA" stroke-width="30"/>
+<path d="M817,566 A310,310 0 0 1 731,731" stroke="#3E8F6A" stroke-width="14"/>
+<path d="M458,817 A310,310 0 0 1 244,667" stroke="#3E8F6A" stroke-width="14"/>
+<path d="M207,458 A310,310 0 0 1 334,258" stroke="#3E8F6A" stroke-width="14"/>
+</g>
+<path d="M650,232 L792,374" stroke="#59616E" stroke-width="16"/>
+<path d="M656,238 L786,368" stroke="#FFFFFF" stroke-width="2.5" stroke-dasharray="10 9"/>
+<g transform="translate(-13,-7)">
+<path d="M262,548 C258,512 292,490 322,500 C352,510 366,540 360,572 C356,606 338,636 308,640 C278,644 252,624 248,598 C244,578 264,566 262,548 Z" fill="#F4DCAA"/>
+<path d="M272,550 C270,520 296,504 320,512 C344,520 354,544 350,572 C346,600 332,624 308,628 C284,632 262,616 260,596 C258,580 274,568 272,550 Z" fill="#2F6B52"/>
+<path d="M306,524 C318,540 322,566 314,592 C304,574 300,550 306,524 Z" fill="#5E9C74"/>
+<path d="M314,592 C326,572 330,548 320,526 C334,544 340,572 330,598 Z" fill="#234F3E" opacity="0.8"/>
+<path d="M262,548 C258,512 292,490 322,500" fill="none" stroke="#FFE2AE" stroke-width="4" stroke-linecap="round" opacity="0.7"/>
+</g>
+</g>
+<use xlink:href="#pl" transform="translate(624,532) rotate(45) scale(4)" fill="#04233A" opacity="0.3" filter="url(#soft)"/>
+<use xlink:href="#sl" transform="translate(56,70) translate(568,462) scale(3.4783) translate(-22,22)" fill="#04233A" opacity="0.3" filter="url(#softL)"/>
+<use xlink:href="#sl" transform="translate(568,462) scale(3.4783) translate(-22,22)" fill="#FFFDF7"/>
+<use xlink:href="#pl" transform="translate(568,462) rotate(45) scale(4)" fill="#FFFDF7"/>
+</g>
+</svg>

@@ -1,43 +1,453 @@
 <!doctype html>
-<html lang="en">
+<html lang="en" class="intro">
 <head>
-  <meta charset="utf-8" />
-  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
-  <title>Lagoon Air · christoforakis.com</title>
-  <meta name="description" content="Lagoon Air is a flight game for iPhone, iPad, Mac and Apple TV, coming soon." />
-  <meta name="theme-color" content="#f8f7ed" />
-  <link rel="icon" href="/favicon.svg?v=2" type="image/svg+xml" sizes="any" />
-  <link rel="canonical" href="https://christoforakis.com/lagoonair/" />
-  <meta property="og:title" content="Lagoon Air" />
-  <meta property="og:description" content="A flight game for iPhone, iPad, Mac and Apple TV, coming soon." />
-  <meta property="og:type" content="website" />
-  <meta property="og:url" content="https://christoforakis.com/lagoonair/" />
-  <meta property="og:image" content="https://christoforakis.com/assets/backgrounds/nicholas-og.jpg?v=20260904-family2" />
-  <meta name="twitter:card" content="summary_large_image" />
-  <meta name="twitter:title" content="Lagoon Air" />
-  <meta name="twitter:description" content="A flight game for iPhone, iPad, Mac and Apple TV, coming soon." />
-  <meta name="twitter:image" content="https://christoforakis.com/assets/backgrounds/nicholas-og.jpg?v=20260904-family2" />
-  <link rel="preconnect" href="https://fonts.googleapis.com" />
-  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
-  <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400..800&amp;display=swap" rel="stylesheet" />
-  <link rel="stylesheet" href="/assets/css/site.css?v=20261024" />
-  <script src="/assets/js/site.js?v=20261115" defer></script>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Lagoon Air, a flight game in development</title>
+<meta name="description" content="Lagoon Air is a flight game for iPhone, iPad, Mac and Apple TV that Nicholas Christoforakis is building for his little brother. How it looks, how it's made, and where it stands. Not released yet.">
+<link rel="canonical" href="https://christoforakis.com/lagoonair/">
+<meta name="theme-color" content="#0B1433">
+<meta name="color-scheme" content="dark light">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="christoforakis.com">
+<meta property="og:title" content="Lagoon Air">
+<meta property="og:description" content="A flight game for iPhone, iPad, Mac and Apple TV, in development. How it looks, how it's made, and where it stands.">
+<meta property="og:url" content="https://christoforakis.com/lagoonair/">
+<meta property="og:image" content="https://christoforakis.com/lagoonair/og.png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:image:alt" content="Lagoon Air's title screen: golden hour over a lagoon, a mountain island, palms on the beach and the Lagoon Air wordmark.">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:title" content="Lagoon Air">
+<meta name="twitter:description" content="A flight game for iPhone, iPad, Mac and Apple TV, in development.">
+<meta name="twitter:image" content="https://christoforakis.com/lagoonair/og.png">
+<link rel="icon" href="icon.svg" type="image/svg+xml">
+<link rel="apple-touch-icon" href="apple-touch-icon.png">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<!-- Nunito only downloads where the system has no rounded design (ui-rounded); Apple devices use SF Pro Rounded, like the game. -->
+<link href="https://fonts.googleapis.com/css2?family=Nunito:wght@600..900&amp;display=swap" rel="stylesheet">
+<link rel="stylesheet" href="lagoon.css?v=1">
+<script>
+  // The intro (the jet and the tiles) only plays with motion allowed; otherwise the page opens finished.
+  if (matchMedia('(prefers-reduced-motion: reduce)').matches) document.documentElement.classList.remove('intro');
+  setTimeout(function () { document.documentElement.classList.remove('intro'); }, 4000);
+</script>
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "VideoGame",
+  "name": "Lagoon Air",
+  "url": "https://christoforakis.com/lagoonair/",
+  "description": "A flight game about landing in hard places, for iPhone, iPad, Mac and Apple TV. Fourteen aircraft, a chain of 44 islands with 22 airports and an aircraft carrier, a 34-flight career, and Game Center multiplayer for up to 8 players across all four platforms. Written in Swift with a custom Metal renderer. In development and not released; builds are on internal TestFlight only.",
+  "genre": ["Flight", "Simulation"],
+  "gamePlatform": ["iPhone", "iPad", "Mac", "Apple TV"],
+  "operatingSystem": "iOS, iPadOS, macOS, tvOS",
+  "applicationCategory": "GameApplication",
+  "programmingLanguage": ["Swift", "Metal Shading Language"],
+  "numberOfPlayers": {"@type": "QuantitativeValue", "minValue": 1, "maxValue": 8},
+  "playMode": ["SinglePlayer", "MultiPlayer"],
+  "creativeWorkStatus": "In development",
+  "dateCreated": "2026-10-12",
+  "isBasedOn": {"@type": "VideoGame", "name": "Aloft", "url": "https://christoforakis.com/aloft/"},
+  "image": "https://christoforakis.com/lagoonair/og.png",
+  "screenshot": [
+    "https://christoforakis.com/lagoonair/img/sxm.jpg",
+    "https://christoforakis.com/lagoonair/img/storm.jpg",
+    "https://christoforakis.com/lagoonair/img/hangar.jpg"
+  ],
+  "author": {"@type": "Person", "name": "Nicholas Christoforakis", "url": "https://christoforakis.com/nicholas/"}
+}
+</script>
 </head>
 <body>
-  <div data-site-header></div>
-  <noscript><p class="shell links"><a href="/">Home</a> <a href="/lagoonair/privacy/">Privacy policy</a> <a href="/lagoonair/support/">Support</a></p></noscript>
+<a class="skip" href="#main">Skip to the content</a>
 
-  <main id="main">
-    <header class="doc-hero doc-hero--holding shell">
-      <h1 class="display-title">Lagoon Air</h1>
-      <p class="lead">Lagoon Air is a flight game for iPhone, iPad, Mac and Apple TV, coming soon.</p>
-      <div class="actions">
-        <a class="text-link" href="/lagoonair/privacy/">Privacy policy</a>
-        <a class="text-link" href="/lagoonair/support/">Support</a>
+<header class="hero" id="top">
+  <svg class="poster" viewBox="-330 -130 1870 1094" preserveAspectRatio="xMidYMid slice" aria-hidden="true" focusable="false">
+    <!-- The game's title poster (design/scenes/title.svg: golden hour over Bora Bora) and its title jet, ported from JetSide.swift's Postcard shapes. -->
+    <defs>
+      <linearGradient id="tSky" gradientUnits="userSpaceOnUse" x1="0" y1="-130" x2="0" y2="522"><stop offset="0" stop-color="#0B1433"/><stop offset="0.43" stop-color="#1C2F63"/><stop offset="0.62" stop-color="#4E4F86"/><stop offset="0.78" stop-color="#C9787A"/><stop offset="0.9" stop-color="#FFB27A"/><stop offset="1" stop-color="#FFD9A0"/></linearGradient>
+      <radialGradient id="tGlow"><stop offset="0" stop-color="#FFE9B5" stop-opacity="0.9"/><stop offset="1" stop-color="#FFE9B5" stop-opacity="0"/></radialGradient>
+      <linearGradient id="tSea" gradientUnits="userSpaceOnUse" x1="0" y1="522" x2="0" y2="834"><stop offset="0" stop-color="#7A6A90"/><stop offset="0.3" stop-color="#2E416F"/><stop offset="1" stop-color="#0E2242"/></linearGradient>
+      <linearGradient id="tLag" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#4FD0C6"/><stop offset="1" stop-color="#1B8C93"/></linearGradient>
+      <linearGradient id="tFoot" gradientUnits="userSpaceOnUse" x1="0" y1="560" x2="0" y2="964"><stop offset="0" stop-color="#0B1433" stop-opacity="0"/><stop offset="0.55" stop-color="#0B1433" stop-opacity="0.7"/><stop offset="1" stop-color="#0B1433"/></linearGradient>
+      <linearGradient id="tTrail" gradientUnits="userSpaceOnUse" x1="60" y1="0" x2="854" y2="0"><stop offset="0" stop-color="#FFFFFF" stop-opacity="0"/><stop offset="1" stop-color="#FFFFFF" stop-opacity="0.55"/></linearGradient>
+      <clipPath id="jHull"><path d="M4,-6 C10,-17 24,-21 44,-21 L250,-21 C278,-21 295,-11 301,0 C296,10 281,17 262,17 L66,17 C42,17 18,8 4,-6 Z"/></clipPath>
+    </defs>
+    <rect x="-330" y="-130" width="1870" height="652" fill="url(#tSky)"/>
+    <circle cx="800" cy="504" r="230" fill="url(#tGlow)"/>
+    <circle cx="800" cy="508" r="34" fill="#FFEBC0"/>
+    <g transform="translate(20,50) scale(0.82,1)">
+      <path d="M60,472 C130,468 180,452 236,440 C280,430 300,402 330,384 C350,372 364,346 380,336 C390,330 398,344 404,356 C414,376 430,382 446,398 C470,420 510,432 560,446 C610,460 660,466 720,472 Z" fill="#35325C"/>
+      <path d="M300,472 C360,462 420,456 470,452 C520,450 560,458 620,472 Z" fill="#2B2A52"/>
+    </g>
+    <rect x="-330" y="522" width="1870" height="442" fill="url(#tSea)"/>
+    <g fill="#FFDDA6">
+      <ellipse cx="800" cy="530" rx="38" ry="2" opacity="0.9"/>
+      <ellipse cx="792" cy="542" rx="52" ry="2.2" opacity="0.75"/>
+      <ellipse cx="808" cy="556" rx="66" ry="2.4" opacity="0.6"/>
+      <ellipse cx="788" cy="572" rx="48" ry="2.4" opacity="0.5"/>
+      <ellipse cx="814" cy="590" rx="82" ry="2.8" opacity="0.4"/>
+    </g>
+    <path d="M-330,623 L0,620 C230,602 530,608 760,614 C950,620 1100,610 1210,606 L1540,603 L1540,669 L1210,672 C1060,678 830,684 600,680 C380,676 190,672 0,678 L-330,681 Z" fill="url(#tLag)" opacity="0.92"/>
+    <path d="M-330,623 L0,620 C230,602 530,608 760,614 C950,620 1100,610 1210,606 L1540,603" fill="none" stroke="#E8FFF8" stroke-width="2.2" stroke-dasharray="20 11" opacity="0.6"/>
+    <path d="M880,708 C960,690 1080,684 1210,690 L1540,698 L1540,964 L834,964 L840,834 C846,760 856,724 880,708 Z" fill="#D7B98C"/>
+    <g fill="none" stroke="#162232" stroke-linecap="round">
+      <path d="M1100,712 C1096,664 1102,628 1114,596" stroke-width="6"/>
+      <path d="M1176,718 C1182,676 1178,644 1168,618" stroke-width="5"/>
+    </g>
+    <g fill="#162232">
+      <path d="M1114,596 C1084,586 1062,594 1046,612 C1072,600 1094,602 1110,604 Z"/>
+      <path d="M1114,596 C1138,578 1164,580 1184,594 C1158,590 1136,594 1116,602 Z"/>
+      <path d="M1114,596 C1106,570 1088,560 1068,560 C1090,570 1102,584 1110,600 Z"/>
+      <path d="M1114,596 C1126,568 1146,560 1168,564 C1144,572 1130,586 1118,602 Z"/>
+      <path d="M1168,618 C1142,606 1118,610 1102,626 C1126,618 1146,620 1164,624 Z"/>
+      <path d="M1168,618 C1190,602 1210,602 1226,616 C1204,612 1186,614 1170,624 Z"/>
+      <path d="M1168,618 C1164,594 1148,582 1130,580 C1150,592 1160,604 1164,624 Z"/>
+    </g>
+    <rect x="-330" y="560" width="1870" height="404" fill="url(#tFoot)"/>
+
+    <line class="trail" id="trail" x1="60" y1="248" x2="854" y2="126" stroke="url(#tTrail)" stroke-width="2.6" stroke-linecap="round"/>
+    <g class="jet" id="jet" transform="translate(850,124) rotate(-7) scale(0.62)">
+      <g stroke-linejoin="round">
+        <path d="M12,-16 L-2,-26 L12,-27 L48,-16 Z" fill="#CFC9E6" stroke="#2A3566" stroke-width="1.6"/>
+        <path d="M26,-20 L10,-70 L38,-70 L86,-20 Z" fill="#2FC9BC" stroke="#2A3566" stroke-width="1.6"/>
+        <path d="M10,-70 L38,-70 L40,-63 L12,-63 Z" fill="#178F87"/>
+        <path d="M18,-46 C30,-52 42,-42 56,-46 M24,-34 C36,-40 48,-30 62,-34" fill="none" stroke="#FFFFFF" stroke-width="3.4" stroke-linecap="round"/>
+        <path d="M110,12 L174,12 L160,21 L102,21 Z" fill="#B9BFD4" stroke="#2A3566" stroke-width="1.6"/>
+        <path d="M144,14 L168,14 L166,19 L148,19 Z" fill="#C4C9D8"/>
+        <path d="M130,17 L180,17 C190,17 192,31 180,31 L130,31 C123,31 123,17 130,17 Z" fill="#FFFDF6"/>
+        <path d="M130,17 L138,17 L138,31 L130,31 C123,31 123,17 130,17 Z" fill="#2FC9BC"/>
+        <path d="M130,17 L180,17 C190,17 192,31 180,31 L130,31 C123,31 123,17 130,17 Z" fill="none" stroke="#2A3566" stroke-width="1.6"/>
+        <path d="M4,-6 C10,-17 24,-21 44,-21 L250,-21 C278,-21 295,-11 301,0 C296,10 281,17 262,17 L66,17 C42,17 18,8 4,-6 Z" fill="#FFFDF6"/>
+        <path clip-path="url(#jHull)" d="M-4,3 C90,8 220,6 304,-1 L304,30 L-4,30 Z" fill="#CFC9E6" fill-opacity="0.62"/>
+        <path d="M56,-15.5 L226,-15.5" stroke="#FFFFFF" stroke-opacity="0.9" stroke-width="2.6" stroke-linecap="round"/>
+        <path d="M4,-6 C10,-17 24,-21 44,-21 L250,-21 C278,-21 295,-11 301,0 C296,10 281,17 262,17 L66,17 C42,17 18,8 4,-6 Z" fill="none" stroke="#2A3566" stroke-width="1.6"/>
+        <path d="M40,5 L272,5" stroke="#2FC9BC" stroke-width="3.6" stroke-linecap="round"/>
+        <path d="M76,-7 L196,-7" stroke="#1F2A52" stroke-width="4.6" stroke-linecap="round" stroke-dasharray="0.1 9.6"/>
+        <path d="M252,-12 L260,-12 L260,8 L252,8 Z" fill="none" stroke="#8F97B8" stroke-width="1"/>
+        <path d="M268,-14 L286,-12 L295,-4 L270,-4 Z" fill="#1F2A52" stroke="#2A3566" stroke-width="1.2"/>
+        <path d="M274,-12 L282,-11 L276,-8 Z" fill="#FFFFFF" fill-opacity="0.55"/>
+        <text x="223" y="-4.5" text-anchor="middle" font-size="7" font-weight="800" fill="#1C2F63" class="jet-name">Lagoon Air</text>
+      </g>
+    </g>
+  </svg>
+
+  <a class="home-link" href="/">christoforakis.com</a>
+
+  <div class="title">
+    <svg class="mark" viewBox="-100 -100 200 200" width="64" height="64" aria-hidden="true" focusable="false">
+      <defs><mask id="tMk"><rect x="-100" y="-100" width="200" height="200" fill="white"/><path d="M-22.06,26.02 L-65.20,67.74 A1.8,1.8 0 0 1 -67.74,65.20 L-26.02,22.06 A2.8,2.8 0 0 1 -22.06,26.02 Z M-20.51,37.48 L-52.96,68.66 A1.6,1.6 0 0 1 -55.23,66.40 L-24.04,33.94 A2.5,2.5 0 0 1 -20.51,37.48 Z M-33.94,24.04 L-66.40,55.23 A1.6,1.6 0 0 1 -68.66,52.96 L-37.48,20.51 A2.5,2.5 0 0 1 -33.94,24.04 Z" fill="black" stroke="black" stroke-width="9" stroke-linejoin="round"/><path transform="translate(22,-22) rotate(45) scale(1.15)" d="M0,-50 C3.2,-50 4.6,-46 4.6,-40 L4.6,-9 L46,11 L46,16.5 L4.6,7.5 L4.6,31 L17,40.5 L17,45 L4.6,41.5 L2.6,48 L-2.6,48 L-4.6,41.5 L-17,45 L-17,40.5 L-4.6,31 L-4.6,7.5 L-46,16.5 L-46,11 L-4.6,-9 L-4.6,-40 C-4.6,-46 -3.2,-50 0,-50 Z" fill="black" stroke="black" stroke-width="9" stroke-linejoin="round"/></mask></defs>
+      <circle r="70" fill="none" stroke="#2FC9BC" stroke-width="22" mask="url(#tMk)"/>
+      <path fill="#FFFFFF" d="M-22.06,26.02 L-65.20,67.74 A1.8,1.8 0 0 1 -67.74,65.20 L-26.02,22.06 A2.8,2.8 0 0 1 -22.06,26.02 Z M-20.51,37.48 L-52.96,68.66 A1.6,1.6 0 0 1 -55.23,66.40 L-24.04,33.94 A2.5,2.5 0 0 1 -20.51,37.48 Z M-33.94,24.04 L-66.40,55.23 A1.6,1.6 0 0 1 -68.66,52.96 L-37.48,20.51 A2.5,2.5 0 0 1 -33.94,24.04 Z"/>
+      <path fill="#FFFFFF" transform="translate(22,-22) rotate(45) scale(1.15)" d="M0,-50 C3.2,-50 4.6,-46 4.6,-40 L4.6,-9 L46,11 L46,16.5 L4.6,7.5 L4.6,31 L17,40.5 L17,45 L4.6,41.5 L2.6,48 L-2.6,48 L-4.6,41.5 L-17,45 L-17,40.5 L-4.6,31 L-4.6,7.5 L-46,16.5 L-46,11 L-4.6,-9 L-4.6,-40 C-4.6,-46 -3.2,-50 0,-50 Z M14,-6 a3.2,3.2 0 0 1 6.4,0 L20.4,6 a3.2,3.2 0 0 1 -6.4,0 Z M-20.4,-6 a3.2,3.2 0 0 1 6.4,0 L-14,6 a3.2,3.2 0 0 1 -6.4,0 Z"/>
+    </svg>
+    <h1 class="wordmark">Lagoon Air</h1>
+    <p class="flaps" id="hero-flaps">Not out yet</p>
+  </div>
+
+  <div class="hero-foot">
+    <p class="hero-line">A flight game for iPhone, iPad, Mac and Apple TV, made for my little brother.</p>
+    <nav class="keys" aria-label="On this page">
+      <a class="key key--on" href="#pictures">Pictures</a>
+      <a class="key" href="#look">How it looks</a>
+      <a class="key" href="#made">How it's made</a>
+      <a class="key" href="#status">Where it stands</a>
+    </nav>
+  </div>
+</header>
+
+<main id="main">
+
+<section class="night intro-copy" aria-label="About Lagoon Air">
+  <div class="text">
+    <p class="big">Lagoon Air is a flight game about landing in hard places. There are fourteen planes, from a four-seater to a Mach 3 jet, and a chain of 44 islands with 22 airports and an aircraft carrier. Every landing gets a grade, from BUTTER to HARD.</p>
+    <p>I'm making it for my little brother. He's nine, he loves anything fast, and he wants everything to be realistic, “except the ones that would not have it in real life.” It started as <a href="/aloft/">Aloft</a>, the web game on this site, and grew into its own thing: a native app for iPhone, iPad, Mac and Apple TV, written in Swift with a renderer of its own in Metal.</p>
+  </div>
+</section>
+
+<section class="night pictures" id="pictures" aria-labelledby="pictures-title">
+  <div class="wrap">
+    <h2 class="section-title" id="pictures-title">Pictures</h2>
+    <p class="note">Every picture here is a real frame from the game, from the Apple TV and iPhone simulators.</p>
+
+    <figure class="shot shot--wide">
+      <span class="tag" aria-hidden="true">SXM</span>
+      <picture>
+        <source type="image/webp" srcset="img/sxm-960.webp 960w, img/sxm.webp 1600w" sizes="(max-width: 1120px) 100vw, 1080px">
+        <img src="img/sxm.jpg" width="1600" height="900" alt="A white and turquoise jet on short final into St Maarten, low over the sea, the runway just past the beach. Speed 159 knots, altitude 91 feet, gear down." loading="lazy" decoding="async">
+      </picture>
+      <figcaption>St Maarten, short final over the beach, 15:30</figcaption>
+    </figure>
+
+    <div class="pair">
+      <figure class="shot">
+        <span class="tag" aria-hidden="true">FNC</span>
+        <picture>
+          <source type="image/webp" srcset="img/fnc-960.webp 960w, img/fnc.webp 1600w" sizes="(max-width: 760px) 100vw, 530px">
+          <img src="img/fnc.jpg" width="1600" height="900" alt="Short final into Madeira, runway 05, over green hills at five in the afternoon." loading="lazy" decoding="async">
+        </picture>
+        <figcaption>Madeira, runway 05, 17:00</figcaption>
+      </figure>
+      <figure class="shot">
+        <span class="tag" aria-hidden="true">PNR</span>
+        <picture>
+          <source type="image/webp" srcset="img/pnr-960.webp 960w, img/pnr.webp 1600w" sizes="(max-width: 760px) 100vw, 530px">
+          <img src="img/pnr.jpg" width="1600" height="900" alt="A small propeller plane one mile out from Pine Ridge, a runway cut through a forest of round painted spruces." loading="lazy" decoding="async">
+        </picture>
+        <figcaption>Pine Ridge, one mile out, 16:46</figcaption>
+      </figure>
+    </div>
+
+    <figure class="shot shot--wide">
+      <picture>
+        <source type="image/webp" srcset="img/storm-960.webp 960w, img/storm.webp 1600w" sizes="(max-width: 1120px) 100vw, 1080px">
+        <img src="img/storm.jpg" width="1600" height="1118" alt="A tall painted storm cloud, cream on top and lavender underneath, with rain falling in soft slanted strokes onto a small island at sunset." loading="lazy" decoding="async">
+      </picture>
+      <figcaption>A shower cell at 17:30</figcaption>
+    </figure>
+
+    <div class="pair">
+      <figure class="shot">
+        <picture>
+          <source type="image/webp" srcset="img/departures-960.webp 960w, img/departures.webp 1600w" sizes="(max-width: 760px) 100vw, 530px">
+          <img src="img/departures.jpg" width="1600" height="900" alt="The Departing from screen: airports by region on split-flap tiles, with Bora Bora selected and its runway, elevation and a small map beside the list." loading="lazy" decoding="async">
+        </picture>
+        <figcaption>Departing from, on Apple TV</figcaption>
+      </figure>
+      <figure class="shot">
+        <picture>
+          <source type="image/webp" srcset="img/hangar-960.webp 960w, img/hangar.webp 1600w" sizes="(max-width: 760px) 100vw, 530px">
+          <img src="img/hangar.jpg" width="1600" height="900" alt="The Hangar: the Double Decker, a chubby four-engined airliner in Lagoon Air paint, with its numbers on a cream card and the two paint choices." loading="lazy" decoding="async">
+        </picture>
+        <figcaption>The Double Decker in the Hangar</figcaption>
+      </figure>
+    </div>
+
+    <div class="pair">
+      <figure class="shot">
+        <picture>
+          <source type="image/webp" srcset="img/carrier-960.webp 960w, img/carrier.webp 1280w" sizes="(max-width: 760px) 100vw, 530px">
+          <img src="img/carrier.jpg" width="1280" height="720" alt="The aircraft carrier under way on open sea, leaving a long white wake." loading="lazy" decoding="async">
+        </picture>
+        <figcaption>The carrier, under way</figcaption>
+      </figure>
+      <figure class="shot">
+        <picture>
+          <source type="image/webp" srcset="img/phone-hangar-960.webp 960w, img/phone-hangar.webp 1600w" sizes="(max-width: 760px) 100vw, 530px">
+          <img src="img/phone-hangar.jpg" width="1600" height="736" alt="The Hangar on an iPhone in landscape: the Island Jet, its numbers, and a big Choose airport key." loading="lazy" decoding="async">
+        </picture>
+        <figcaption>The Island Jet, on an iPhone</figcaption>
+      </figure>
+    </div>
+  </div>
+</section>
+
+<section class="cream look" id="look" aria-labelledby="look-title">
+  <div class="wrap">
+    <div class="row row--top">
+    <div class="text">
+      <h2 class="section-title" id="look-title">How it looks</h2>
+      <p>The look has a name, the Postcard look. The idea is a painted holiday postcard you can fly through: big, smooth islands in a few flat colours, a white rim of foam round every coast that you can still see from 10 km up, and round clouds with flat bottoms. The planes are the real aircraft at their real sizes, made chubbier and finished like enamel toys. And the light tells the time.</p>
+    </div>
+
+    <figure class="hours" id="hours">
+      <div class="hours-frame">
+        <span class="tag" aria-hidden="true">BOB</span>
+        <img class="hour is-on" data-hour="07:30" src="img/hour-0730.webp" width="800" height="530" alt="Bora Bora from 5 km at 07:30: the lagoon in clean bands of turquoise inside a white reef, under a pale morning sky.">
+        <img class="hour" data-hour="12:00" src="img/hour-1200.webp" width="800" height="530" alt="The same view at noon: brighter blues and cream clouds." loading="lazy">
+        <img class="hour" data-hour="17:30" src="img/hour-1730.webp" width="800" height="530" alt="The same view at 17:30: a peach sky, lavender shadows on the clouds and a warmer island." loading="lazy">
+        <img class="hour" data-hour="22:00" src="img/hour-2200.webp" width="800" height="530" alt="The same view at 22:00: a navy night, the lagoon a moonlit teal and the clouds a cool violet." loading="lazy">
       </div>
-    </header>
-  </main>
+      <div class="hour-keys" role="group" aria-label="Time of day">
+        <button class="key key--on" type="button" data-hour="07:30" aria-pressed="true">07:30</button>
+        <button class="key" type="button" data-hour="12:00" aria-pressed="false">12:00</button>
+        <button class="key" type="button" data-hour="17:30" aria-pressed="false">17:30</button>
+        <button class="key" type="button" data-hour="22:00" aria-pressed="false">22:00</button>
+      </div>
+      <figcaption>Bora Bora from 5 km</figcaption>
+    </figure>
+    </div>
 
-  <div data-site-footer></div>
+    <div class="row">
+    <div class="text">
+      <h3 class="sub-title">Three sets of colour</h3>
+      <p>The colours come in three sets that never mix. The world gets the sky and the sea. The airline gets four of its own for menus, paint and stamps, with lagoon as the one accent on any screen. The instruments keep avionics colours, and only with their real meaning: amber for caution, red for a warning, magenta for guidance.</p>
+    </div>
+    <div class="palette">
+      <div class="chips"><p class="chips-name">World</p>
+        <span class="chip" style="--c:#0B1020">Night</span><span class="chip" style="--c:#1C2F63">Dusk</span><span class="chip" style="--c:#FFB27A">Horizon</span><span class="chip" style="--c:#FFE9B5">Sun</span></div>
+      <div class="chips"><p class="chips-name">Airline</p>
+        <span class="chip" style="--c:#2FC9BC">Lagoon</span><span class="chip" style="--c:#A6EDE4">Shallows</span><span class="chip" style="--c:#F3E5CA">Sand</span><span class="chip" style="--c:#FF7A59">Coral</span></div>
+      <div class="chips"><p class="chips-name">Instruments</p>
+        <span class="chip" style="--c:#8FDCFF">Cyan</span><span class="chip" style="--c:#FFB547">Amber</span><span class="chip" style="--c:#FF5A4F">Red</span><span class="chip" style="--c:#FF7CE0">Magenta</span></div>
+    </div>
+    </div>
+
+    <div class="row">
+    <div class="text">
+      <h3 class="sub-title">Rules from the first day</h3>
+      <p>Thin, wide type always bugged me about Aloft, and little decorative captions read as AI-made. So on day one the game got a style guide. Text is SF Pro, and numbers, keys and big titles are SF Pro Rounded. Everything is in sentence case. Caps only show up where real aviation uses them: airport codes like BOB, warnings like PULL UP, and the landing grade, because BUTTER is a shout.</p>
+    </div>
+    <div class="before-after">
+      <div class="ba-row">
+        <p class="ba-label">Before</p><p class="ba-label">After</p>
+      </div>
+      <div class="ba-row">
+        <div class="ba before"><span class="thin-caps">Lagoon Air</span></div>
+        <div class="ba after"><span class="ba-word">Lagoon Air</span></div>
+      </div>
+      <div class="ba-row">
+        <div class="ba before"><span class="eyebrow-demo">French Polynesia</span><span class="ba-name">Moorea</span></div>
+        <div class="ba after"><span class="ba-name">Moorea</span></div>
+      </div>
+      <div class="ba-row">
+        <div class="ba before"><span class="dot-chain">rwy 11 · 1,505 m asphalt · 10 ft</span></div>
+        <div class="ba after"><span class="ba-plain">Runway 11, 1,505 m</span></div>
+      </div>
+    </div>
+    </div>
+
+    <div class="row">
+    <div class="text">
+      <h3 class="sub-title">Toy keys</h3>
+      <p>Everything you press is a toy key: solid navy on a darker lip, and it sinks 3 points with a haptic tick. A key that's on turns lagoon with navy ink. Readouts sit on plates made from the same key, one that doesn't press, so every number on screen is on a plate, a key or a card. Nothing floats bare over the world. These ones work.</p>
+    </div>
+    <div class="cockpit" id="cockpit">
+      <div class="plate">
+        <div class="readout"><span class="r-label">Speed</span><span class="r-value" id="kt">138<small>kt</small></span></div>
+        <div class="readout"><span class="r-label">Altitude</span><span class="r-value">1,200<small>ft</small></span></div>
+      </div>
+      <div class="plate plate--gear">
+        <span class="lamp" id="lamp" data-state="down" aria-hidden="true"></span>
+        <span class="r-label" id="gear-text" aria-live="polite">Gear down</span>
+      </div>
+      <div class="cockpit-keys">
+        <button class="key key--on" type="button" id="gear-key" aria-pressed="true">Gear</button>
+        <button class="key" type="button" id="flaps-key">Flaps <span class="flap-steps" aria-hidden="true"><b data-f="0">Up</b><b data-f="1">1</b><b data-f="2">2</b><b data-f="3">Full</b></span><span class="sr-only" id="flaps-sr" aria-live="polite">Up</span></button>
+      </div>
+    </div>
+    </div>
+
+    <div class="text">
+      <h3 class="sub-title">The small touches</h3>
+      <p>The charm comes from real air travel: split-flap departure boards, boarding passes, passport stamps in a logbook, luggage tags on the map, the seatbelt sign on the pause screen. There's one per screen at most, a tap skips it, and each has a still version for Reduce Motion. On the title, the jet flies in along its contrail and the tagline flips in on split-flap tiles, and the rattle lasts exactly as long as the flips do, because the sound runs off the tiles' own clock.</p>
+    </div>
+    <figure class="shot shot--wide shot--light">
+      <picture>
+        <source type="image/webp" srcset="img/title-tv-960.webp 960w, img/title-tv.webp 1600w" sizes="(max-width: 1120px) 100vw, 1080px">
+        <img src="img/title-tv.jpg" width="1600" height="900" alt="Lagoon Air's title screen on Apple TV: golden hour over Bora Bora, the jet and its contrail, the wordmark, and a row of keys: Continue, Fly, Earn your wings, Fly with friends and Logbook." loading="lazy" decoding="async">
+      </picture>
+      <figcaption>The real title screen, on Apple TV</figcaption>
+    </figure>
+  </div>
+</section>
+
+<section class="night made" id="made" aria-labelledby="made-title">
+  <div class="wrap">
+    <div class="row row--top">
+    <div class="text">
+      <h2 class="section-title" id="made-title">How it's made</h2>
+      <p class="big">I didn't type the code. Claude wrote all of it, about 223,000 lines of Swift and 2,700 of Metal, in seven weeks. My part was deciding what the game is, setting the rules, judging what came back, and building the setup that lets a lot of agents work on one game without wrecking it.</p>
+    </div>
+
+    <div class="logbook" id="logbook">
+      <div class="lb-head">
+        <span class="lb-title"><svg viewBox="0 0 48 48" width="18" height="18" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"><path d="M10 6 H34 a4 4 0 0 1 4 4 V42 H14 a4 4 0 0 1 -4 -4 Z"/><path d="M10 38 a4 4 0 0 1 4 -4 H38"/></svg>Logbook</span>
+        <span class="lb-muted">Swift and Metal</span>
+      </div>
+      <div class="lb-body">
+        <div class="lb-main">
+          <div class="lb-route">
+            <div><span class="lb-code">Oct 12</span><span class="lb-muted">First commit</span></div>
+            <span class="lb-path" aria-hidden="true"><svg viewBox="-50 -50 100 100" width="18" height="18"><path transform="rotate(90)" fill="currentColor" d="M0,-50 C3.2,-50 4.6,-46 4.6,-40 L4.6,-9 L46,11 L46,16.5 L4.6,7.5 L4.6,31 L17,40.5 L17,45 L4.6,41.5 L2.6,48 L-2.6,48 L-4.6,41.5 L-17,45 L-17,40.5 L-4.6,31 L-4.6,7.5 L-46,16.5 L-46,11 L-4.6,-9 L-4.6,-40 C-4.6,-46 -3.2,-50 0,-50 Z"/></svg></span>
+            <div class="lb-right"><span class="lb-code">Nov 27</span><span class="lb-muted">Build 1859</span></div>
+          </div>
+          <dl class="lb-rows">
+            <div><dt>Commits</dt><dd>1,838</dd></div>
+            <div><dt>Swift</dt><dd>222,943 lines</dd></div>
+            <div><dt>Metal shaders</dt><dd>2,659 lines</dd></div>
+            <div><dt>Tests</dt><dd>3,186</dd></div>
+            <div><dt>Agent runs</dt><dd>292</dd></div>
+            <div><dt>TestFlight builds since Nov 6</dt><dd>13</dd></div>
+          </dl>
+        </div>
+        <div class="lb-stub">
+          <div class="stamp" id="stamp" aria-hidden="true"><span class="stamp-big">1859</span><span class="stamp-small">Nov 27, 2026</span></div>
+        </div>
+      </div>
+    </div>
+    </div>
+
+    <div class="cols">
+    <div class="col">
+      <h3 class="sub-title">It runs like a small studio</h3>
+      <p>One Claude session is the overseer. It plans, writes the briefs and checks results. Another is the art director, which looks at every frame a player will see and sends work back when it isn't right. The building happens in lanes: each lane is an agent with one job, working in its own copy of the repository. A lane lands through a gate that rebases it, runs the tests for whatever it touched and builds the iPhone app. Every night a longer run adds the slow test sweeps and the Mac, Apple TV and public builds.</p>
+      <p>Writing a rule down doesn't stop anybody, agents included. So when a rule gets broken a second time, it becomes a hook, a test or a script instead of another line in a doc.</p>
+    </div>
+    <div class="col">
+      <h3 class="sub-title">The engine</h3>
+      <p>Swift and Metal, with a renderer written for this game, SwiftUI for the menus and the instruments, and Game Center for multiplayer: up to 8 players across iPhone, iPad, Mac and Apple TV, with no server, no accounts and no chat. One app plays with touch, a keyboard, a game controller or the Siri Remote. It collects no data at all.</p>
+      <p>The Postcard look has a budget. In every test scene it has to stay within 15% of the GPU time of the plainer look it replaced, measured frame against frame, or it doesn't land.</p>
+    </div>
+    <div class="col">
+      <h3 class="sub-title">Test pilots and real facts</h3>
+      <p>The game can fly itself. Simulated pilots, some with steady hands and some with shaky ones, fly every career flight to check that the medals are fair. The last check was 2,065 flights.</p>
+      <p>My brother cares a lot about realism, so facts get checked against real sources. Approach lights follow the airports' published charts. The glide slope lights beside each runway face down the approach, so they're lit from the approach and dark from behind, and there's a test for that. If something can't be confirmed, it doesn't go in.</p>
+    </div>
+  </div>
+</section>
+
+<section class="night status" id="status" aria-labelledby="status-title">
+  <div class="wrap">
+    <div class="text">
+      <h2 class="section-title" id="status-title">Where it stands</h2>
+    </div>
+    <div class="row row--top row--status">
+
+    <div class="board" id="board" role="table" aria-label="Where Lagoon Air is available">
+      <div class="board-row board-head" role="row"><span role="columnheader">Platform</span><span role="columnheader">Status</span></div>
+      <div class="board-row" role="row"><span class="board-name" role="cell">iPhone</span><span class="flaps flaps--board" role="cell">TestFlight</span></div>
+      <div class="board-row" role="row"><span class="board-name" role="cell">iPad</span><span class="flaps flaps--board" role="cell">TestFlight</span></div>
+      <div class="board-row" role="row"><span class="board-name" role="cell">Mac</span><span class="flaps flaps--board" role="cell">TestFlight</span></div>
+      <div class="board-row" role="row"><span class="board-name" role="cell">Apple TV</span><span class="flaps flaps--board" role="cell">TestFlight</span></div>
+      <div class="board-row" role="row"><span class="board-name" role="cell">App Store</span><span class="flaps flaps--board flaps--coral" role="cell">Not yet</span></div>
+    </div>
+
+    <div class="text">
+      <p class="big">It isn't out. The newest build, 1859 from November 27, runs on all four devices, but only through internal TestFlight.</p>
+      <p>So far it's been played by me, my brother and my girlfriend, and nobody else. His review of an early build, on the family Apple TV: “No major issues, just a bit of lag on apple TV maybe.” Fair.</p>
+      <p>What's built: all fourteen planes and the 44 islands, the career (Earn your wings, 34 flights in six ranks, from flight school to display captain), multiplayer, and the Mac and Apple TV versions. What isn't: the rest of the story, which should come to about 64 flights, the chief pilot's voice (the lines are written, and recording them is on me), and a real match between two houses.</p>
+      <p>Next is watching people play it, starting over winter break. After that I plan to pitch it to Apple Arcade, and if that doesn't pan out, release it on the App Store myself.</p>
+    </div>
+    </div>
+  </div>
+</section>
+
+</main>
+
+<footer class="footer">
+  <div class="wrap">
+    <div class="foot-aloft">
+      <img src="icon.svg" width="72" height="72" alt="" class="foot-icon">
+      <div>
+        <p>Lagoon Air started as Aloft, which you can play in a browser right now.</p>
+        <p class="keys keys--left"><a class="key key--on" href="/aloft/">Play Aloft</a><a class="key" href="/nicholas/">More of my work</a></p>
+      </div>
+    </div>
+    <div class="foot-line">
+      <p>© 2026 Nicholas Christoforakis</p>
+      <nav aria-label="Footer">
+        <a href="/">christoforakis.com</a>
+        <a href="/starhop/">Starhop</a>
+        <a href="privacy/">Privacy</a>
+        <a href="support/">Support</a>
+      </nav>
+    </div>
+  </div>
+</footer>
+
+<script src="lagoon.js?v=1" defer></script>
 </body>
 </html>
