@@ -20,6 +20,20 @@
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
   <link href="https://fonts.googleapis.com/css2?family=Libre+Caslon+Text:ital,wght@0,400;0,700;1,400&amp;family=Plus+Jakarta+Sans:wght@400..800&amp;family=B612+Mono:wght@400;700&amp;display=swap" rel="stylesheet" />
   <link rel="stylesheet" href="/assets/css/islands.css?v=20261115" />
+  <script type="application/ld+json">
+  {
+    "@context": "https://schema.org",
+    "@graph": [
+      {"@type": "WebSite", "@id": "https://christoforakis.com/#site", "url": "https://christoforakis.com/", "name": "christoforakis.com", "description": "The Christoforakis family's website: a live chart of islands, one for each of us, built by Nicholas Christoforakis.", "creator": {"@id": "https://christoforakis.com/#nicholas"}},
+      {"@type": "Person", "@id": "https://christoforakis.com/#nicholas", "name": "Nicholas Christoforakis", "url": "https://christoforakis.com/nicholas/", "affiliation": {"@type": "CollegeOrUniversity", "name": "Middlebury College"}, "knowsAbout": ["iOS development", "Swift", "SwiftUI", "Metal", "WebGL", "Web design"]},
+      {"@type": "SoftwareApplication", "name": "Starhop", "url": "https://christoforakis.com/starhop/", "applicationCategory": "MusicApplication", "operatingSystem": "iOS, iPadOS, macOS", "description": "A DJ transition planner: it remembers every transition that works and shows you where to go next.", "author": {"@id": "https://christoforakis.com/#nicholas"}},
+      {"@type": "SoftwareApplication", "name": "Meds Ahead", "url": "https://sparkbiscuit.me/meds/", "applicationCategory": "HealthApplication", "operatingSystem": "iOS", "description": "A free, private iPhone app for medication supply: scan labels, log doses and see when each medication runs out, and why.", "author": {"@id": "https://christoforakis.com/#nicholas"}},
+      {"@type": "SoftwareApplication", "name": "Filuma", "url": "https://sparkbiscuit.me/filuma/", "applicationCategory": "ProductivityApplication", "operatingSystem": "iOS, iPadOS", "description": "A task manager that schedules your tasks around your day and brings the next step into focus.", "author": {"@id": "https://christoforakis.com/#nicholas"}},
+      {"@type": "VideoGame", "name": "Lagoon Air", "url": "https://christoforakis.com/lagoonair/", "gamePlatform": ["iPhone", "iPad", "Mac", "Apple TV"], "creativeWorkStatus": "In development", "description": "A flight game about landing in hard places, written in Swift with a custom Metal renderer. Not released yet.", "author": {"@id": "https://christoforakis.com/#nicholas"}},
+      {"@type": "VideoGame", "name": "Aloft", "url": "https://christoforakis.com/aloft/", "gamePlatform": "Web browser", "description": "A flying game that runs in the browser, and the game Lagoon Air grew out of.", "author": {"@id": "https://christoforakis.com/#nicholas"}}
+    ]
+  }
+  </script>
   <script src="/assets/js/islands.js?v=20261115" defer></script>
   <script type="module" src="/assets/js/home.js?v=20261123"></script>
   <style>
@@ -244,6 +258,30 @@
         <footer class="legend__foot"><a href="/contact/">Reach out</a></footer>
       </div></div>
     </aside>
+
+    <!-- The chart is drawn in WebGL, so this is its text version, for screen readers and anything else that reads the page as text. -->
+    <section class="visually-hidden" aria-labelledby="about-site">
+      <h2 id="about-site">What's on this site</h2>
+      <p>christoforakis.com is the Christoforakis family's website. The chart is drawn live in WebGL, with an island for each of us that opens a page, a lighthouse on the home island, day and night that follow your clock, and a seaplane you can fly between the islands. Nicholas built the site by hand: plain HTML, CSS and JavaScript, with fragment shaders for the chart and a desk modelled in Blender on his page.</p>
+      <h3>Things Nicholas has made</h3>
+      <ul>
+        <li><a href="/starhop/">Starhop</a>, a DJ transition planner for iPhone, iPad and Mac, on the App Store. It remembers every transition that works and shows you where to go next.</li>
+        <li><a href="https://sparkbiscuit.me/meds/">Meds Ahead</a>, a free, private iPhone app for medication supply, on the App Store. <a href="/projects/meds-ahead/">How it was made</a>.</li>
+        <li><a href="https://sparkbiscuit.me/filuma/">Filuma</a>, a task manager for iPhone and iPad that schedules work around your day, on the App Store. <a href="/projects/filuma/">How it was made</a>.</li>
+        <li><a href="/lagoonair/">Lagoon Air</a>, a flight game for iPhone, iPad, Mac and Apple TV, written in Swift with its own Metal renderer. In development, not released yet.</li>
+        <li><a href="/aloft/">Aloft</a>, the flying game in the browser that Lagoon Air grew out of.</li>
+      </ul>
+      <h3>The family</h3>
+      <ul>
+        <li><a href="/nicholas/">Nicholas</a>: his desk, modelled in Blender, where each thing on it is something he made.</li>
+        <li><a href="/andreas/">Andreas</a>: an island under fog of war, explored by a runner's token.</li>
+        <li><a href="/lukas/">Lukas</a>: a descent through the clouds, past airliners, jets and Formula 1 cars.</li>
+        <li><a href="/oksana/">Oksana</a>: her notes, beside a cyanotype print.</li>
+        <li><a href="/kiriakos/">Kiriakos</a>: Mr. Pizza House, with the counter, the box, the letterboard and the press.</li>
+        <li><a href="/foxy/">Foxy</a>: photographs of the family dog, each with its own weather.</li>
+      </ul>
+      <p><a href="/contact/">Reach out</a> to Nicholas.</p>
+    </section>
 
     <div class="hud" data-hud aria-hidden="true">
       <span><small>HDG</small><b data-hdg>000°</b></span>

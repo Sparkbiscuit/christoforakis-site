@@ -1,0 +1,28 @@
+# christoforakis.com
+
+> The Christoforakis family's website, built by Nicholas Christoforakis: a live WebGL chart of islands, one for each of us, plus the pages for the apps and games Nicholas makes.
+
+The site is static: hand-written HTML, CSS and JavaScript, with no framework or build step. The home chart, and the Andreas, Lukas and Oksana pages, are full-screen fragment shaders; Nicholas's page is a three.js desk modelled in Blender. Every page has its text in the HTML, so it reads without JavaScript.
+
+## Apps and games by Nicholas
+
+- [Starhop](https://christoforakis.com/starhop/): a DJ transition planner for iPhone, iPad and Mac, on the App Store. It remembers every transition that works, shows your library as a star map, and routes to any request.
+- [Lagoon Air](https://christoforakis.com/lagoonair/): a flight game for iPhone, iPad, Mac and Apple TV, in development and not released. Swift with a custom Metal renderer, 14 aircraft, 44 islands, Game Center multiplayer for up to 8. The page covers its design (the Postcard look) and how it was built (an overseer, an art director and agent lanes, all Claude sessions directed by Nicholas).
+- [Aloft](https://christoforakis.com/aloft/): the browser flying game Lagoon Air grew out of. Playable now.
+- [Meds Ahead](https://sparkbiscuit.me/meds/): a free, private iPhone app for medication supply, on the App Store. [How it was made](https://christoforakis.com/projects/meds-ahead/).
+- [Filuma](https://sparkbiscuit.me/filuma/): a task manager for iPhone and iPad that schedules work around your day, on the App Store. [How it was made](https://christoforakis.com/projects/filuma/).
+
+## The family
+
+- [Nicholas](https://christoforakis.com/nicholas/): his desk, where each object is something he made.
+- [Andreas](https://christoforakis.com/andreas/): an island under fog of war.
+- [Lukas](https://christoforakis.com/lukas/): a descent through the clouds, past airliners, jets and Formula 1.
+- [Oksana](https://christoforakis.com/oksana/): her notes, beside a cyanotype print.
+- [Kiriakos](https://christoforakis.com/kiriakos/): Mr. Pizza House.
+- [Foxy](https://christoforakis.com/foxy/): photographs of the family dog.
+
+## Optional
+
+- [Starhop press kit](https://christoforakis.com/starhop/press/)
+- [Will these two songs mix?](https://christoforakis.com/starhop/mix/), Starhop's free mix checker
+- [Contact](https://christoforakis.com/contact/)
